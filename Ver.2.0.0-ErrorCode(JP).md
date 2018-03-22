@@ -17,9 +17,9 @@
 |20000|Location Service Error.|ロケーションエラー(エラー詳細)|
 |20001|Bluetooth is not enabled.|Bluetoothが有効になっていません|
 |20002|Bluetooth is not supported.|お使いの端末ではBluetoothがサポートされていません|
-|20003|GPS is not enabled.|GPSが有効になっていません|
-|20004|GPS is not supported.   |お使いの端末ではGPSがサポートされていません|
-|20005|GPS activation failed.|GPS起動に失敗しました|
+|20003|GPS is not enabled.|GPSが有効になっていません（Androidのみ）|
+|20004|GPS is not supported.   |お使いの端末ではGPSがサポートされていません（Androidのみ）|
+|20005|GPS activation failed.|GPS起動に失敗しました（Androidのみ）|
 |20006|Location service is not available.|位置情報サービスが使用できません|
 
 ### 通信関連エラー
