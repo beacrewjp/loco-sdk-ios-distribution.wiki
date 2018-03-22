@@ -6,4 +6,4 @@
 
 ### License
 
-© 2016-2018 Beacrew Inc.
+© Beacrew Inc.
