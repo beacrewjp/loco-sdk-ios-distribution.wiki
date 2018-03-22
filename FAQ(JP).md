@@ -62,7 +62,8 @@
 
 1. LocoSDKを組み込みましたがビーコンを検知しません  
     > 以下の点をご確認ください  
-    > 1. 弊社から提供したアプリケーションKEYを正しくセットしていますか？
+    > 1. 弊社から提供したアプリケーションKEYを正しくセットしていますか？  
+    > ※詳細は[Installation](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.0.0-Installation(JP)#アプリにlocoを追加する)をご確認ください
 
 1. Eventログに設定した値がJointAPIを介して正常に取得できません  
     > 以下の点をご確認ください  
