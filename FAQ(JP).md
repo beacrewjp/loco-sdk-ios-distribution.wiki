@@ -7,10 +7,7 @@
   
 **LocoSDK**  
 　iOS,Android向けに提供しているビーコンソフトウェア開発キット  
-  
-**DashBoard**  
-　クラスタ、ビーコン、リージョン、アクション等のビーコン設定管理ツール  
-  
+    
 **initAPI**  
 　DashBoardで設定した情報をLocoSDKに取り込むAPI  
   
@@ -27,8 +24,6 @@
 1. 対応OSを教えてください？  
     > **iOS**  
     > iOS 9以降にて動作します  
-    > **android**  
-    > AndroidOS 5以降にて動作します  
 
 1. アプリに既にCoreLocation/CoreBluetoothを利用していますが動作しますか？  
     > 基本的には動作に支障はありませんが、CoreLocationについては  
@@ -36,12 +31,6 @@
     > 既にお客様のアプリケーションでCoreLocationをご利用頂いている際は注意が必要です。
 
 1. LocoSDKで利用しているOSSライブラリを教えてください？  
-    > **Androidで利用しているOSSライブラリ**  
-    > android-beacon-library  
-    > okhttp3  
-    > paho.client.mqttv3, paho.android.service  
-    > Bouncy Castle Java Cryptography API  
-    > Realm  
     > **iOSで利用しているOSSライブラリ**  
     > OpenSSL-Universal
     > MQTTClient Framework
@@ -71,19 +60,14 @@
 1. ビーコンアクションのイベント発生タイミングについて教えてください
     > ビーコンアクションは、ビーコン検知毎にイベントが発生します。
 
-1. LocoSDKを組み込みましたがビルドできません  
-    > 以下の点をご確認ください  
-    > LocoSDKで利用しているOSSライブラリ
-
-1. LocoSDKを組み込みましたがアプリが起動しません  
+1. LocoSDKを組み込みましたがビーコンを検知しません  
     > 以下の点をご確認ください  
     > 1. 弊社から提供したアプリケーションKEYを正しくセットしていますか？
 
-1. Eventログに設定したValue値が正常に取得できません  
+1. Eventログに設定した値がJointAPIを介して正常に取得できません  
     > 以下の点をご確認ください  
     > 1. EventのValueは255byte以下になっていますか？  
     > 2. 英数字＋記号以外をValueに指定していませんか？
-
 
 ## テクニカルサポートについて
 
