@@ -3,3 +3,4 @@
 ###### [API Reference(JP)](https://beacrewjp.github.io/loco-sdk-ios-distribution/doc/appledoc/html)
 ###### [Error(JP)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.0.0-ErrorCode(JP))
 ###### [FAQ(JP)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/FAQ(JP))
+###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/dist/)
