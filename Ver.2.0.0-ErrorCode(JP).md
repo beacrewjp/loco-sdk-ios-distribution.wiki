@@ -6,7 +6,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|10000|API Error.|APIエラー|
+|10000|API Error.|APIエラー(エラー詳細)|
 |10001|API key is not specified.|APIキーが指定されていません|
 |10002|Invalid API key.|無効なAPIキーです|
 
@@ -14,7 +14,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|20000|Location Service Error.|ロケーションエラー|
+|20000|Location Service Error.|ロケーションエラー(エラー詳細)|
 |20001|Bluetooth is not enabled.|Bluetoothが有効になっていません|
 |20002|Bluetooth is not supported.|お使いの端末ではBluetoothがサポートされていません|
 |20003|GPS is not enabled.|GPSが有効になっていません|
@@ -26,7 +26,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|30000|Communication Error.|通信エラー|
+|30000|Communication Error.|通信エラー(エラー詳細)|
 |30001|Device is offline.|オフライン状態です|
 |30002|Could not connect to the server.|サーバーへの接続に失敗しました|
 |30003|API server error.|API Server エラー|
@@ -42,7 +42,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|40000|Logging Error.|LOGGINGエラー|
+|40000|Logging Error.|LOGGINGエラー(エラー詳細)|
 |40001|BeaconLog generation failed|BeaconLogの生成に失敗しました|
 |40002|EventLog generation failed|EventLogの生成に失敗しました|
 |40003|BatteryLog generation failed|BatteryLogの生成に失敗しました|
@@ -63,7 +63,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|50000|MQTT Error.|MQTTエラー|
+|50000|MQTT Error.|MQTTエラー(エラー詳細)|
 |50001|MQTT initialization failed.|MQTTの初期化に失敗しました|
 |50002|MQTT certification failed.|MQTTの初期化に失敗しました(証明書作成エラー)|
 |50003|MQTT connection failed.|MQTTの接続エラー|
@@ -77,7 +77,7 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|60000|Database error.|データベースエラー|
+|60000|Database error.|データベースエラー(エラー詳細)|
 |60001|Database operation failed. (clusters)|Clustersテーブルの操作に失敗しました|
 |60002|Database operation failed. (beacons)|Beaconsテーブルの操作に失敗しました|
 |60003|Database operation failed. (actions)|Actionsテーブルの操作に失敗しました|
@@ -89,4 +89,4 @@
 
 |番号 |エラー|説明|
 |:---|:---|:---|
-|90000|Unknown error.|不明なエラー|
+|90000|Unknown error.|不明なエラー(エラー詳細)|
