@@ -110,7 +110,7 @@ Locoでは周辺ビーコンの電池残量を把握する為、Bluetoothイン�
 
 |項目  |                 値              |
 |:-----|:-------------------------------|
-|key	 |NSBluetoohPeripheralUsageDescription|
+|key	 |NSBluetoothPeripheralUsageDescription|
 |string|`#使用目的`|       
 
 `#使用目的`には、お使いになるアプリで他にBluetoothインターフェースを使用していなければ  
