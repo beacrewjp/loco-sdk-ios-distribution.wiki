@@ -32,9 +32,9 @@
 
 1. LocoSDKで利用しているOSSライブラリを教えてください？  
     > **iOSで利用しているOSSライブラリ**  
-    > OpenSSL-Universal
-    > MQTTClient Framework
-    > Realm
+    > OpenSSL-Universal  
+    > MQTTClient Framework  
+    > Realm  
 
 1. 取得したログを分析したのですが可能ですか？  
     > 端末情報ログ、リージョンログ、ビーコンログ、イベントログ、バッテリーログの  
