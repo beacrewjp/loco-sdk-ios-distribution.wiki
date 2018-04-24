@@ -70,6 +70,16 @@
     > 1. EventのValueは255byte以下になっていますか？  
     > 2. 英数字＋記号以外をValueに指定していませんか？
 
+1. 端末のBluetoothがOFFの場合に出るダイアログ表示を抑制したい  
+    > LocoSDK Ver2.0.1より、ダイアログの表示を抑制可能としました。  
+    > 表示を抑制したい場合はsharedManagerを呼ぶ前にshowBluetoothDialogメソッドでNOを指定して下さい。  
+    > ※詳細は[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/doc/appledoc/html/Classes/BCLManager.html#//api/name/showBluetoothDialog:)をご確認ください 
+
+1. バージョン１系から2系への移行方法を教えてください  
+    > 移行マニュアルを用意しておりますので、[Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-Manual(JA))をご確認ください。  
+    > また、バージョン１系とSecretKeyのフォーマットが異なりますので、バージョン移行をご検討の際はテクニカルサポートへご連絡下さい。
+
+
 ## テクニカルサポートについて
 
 1. サービス導入時に技術的なサポートを受ける事は可能ですか？  
