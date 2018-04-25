@@ -76,9 +76,8 @@
     > ※詳細は[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/doc/appledoc/html/Classes/BCLManager.html#//api/name/showBluetoothDialog:)をご確認ください 
 
 1. バージョン１系から2系への移行方法を教えてください  
-    > 移行マニュアルを準備しておりますので少々お待ちください。  
+    > [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))をご確認ください 
     > また、バージョン１系とSecretKeyのフォーマットが異なりますので、バージョン移行をご検討の際はテクニカルサポートへご連絡下さい。
-
 
 ## テクニカルサポートについて
 
