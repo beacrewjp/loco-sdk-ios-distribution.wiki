@@ -156,6 +156,8 @@ XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし
 ビーコンの検知（Beacon RangingおよびRegion Monitoring）とロギングが  
 自動的に開始されます。
 
+* 端末の Bluetooth 設定が OFF にされている場合、初期化時に Bluetooth の設定変更を促すダイアログが表示されますが、[BCLManager showBluetoothDialog:NO]を初期化前に呼び出す事により抑制する事が出来ます。
+
 <br>
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
