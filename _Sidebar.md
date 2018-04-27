@@ -4,3 +4,4 @@
 ###### [Error Reference(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.0.1-ErrorCode(JA))
 ###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/dist/)
 ###### [FAQ(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/FAQ(JA))
+###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))
