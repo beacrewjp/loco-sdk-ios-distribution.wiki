@@ -50,6 +50,19 @@ PodfileとBeacrewLocoディレクトリをコピーします
 
 <br>
 
+## SDKをアップデートする場合
+
+1. プロジェクトに配置しているPodfileとBeacrewLocoディレクトリを新しいバージョンの物と入れ替えます。
+
+2. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+移動します。
+
+3. 下記コマンドを実行し、CocoaPodsによりアップデートを行います。  
+
+    `$ pod update`
+
+<br>
+
 ## Info.plistにキーを設定する
 
 ### 1.	位置情報サービスへのアクセス許可
