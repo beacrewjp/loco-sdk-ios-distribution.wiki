@@ -63,7 +63,7 @@
 1. LocoSDKを組み込みましたがビーコンを検知しません  
     > 以下の点をご確認ください  
     > 1. 弊社から提供した「APIキー文字列」を正しくセットしていますか？  
-    > ※詳細は[Installation](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.0.0-Installation(JP)#アプリにlocoを追加する)をご確認ください
+    > ※詳細は[Installation](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.0.1-Installation(JP)#アプリにlocoを追加する)をご確認ください
 
 1. Eventログに設定した値がJointAPIを介して正常に取得できません  
     > 以下の点をご確認ください  
@@ -73,7 +73,7 @@
 1. 端末のBluetoothがOFFの場合に出るダイアログ表示を抑制したい  
     > LocoSDK Ver2.0.1より、ダイアログの表示を抑制可能としました。  
     > 表示を抑制したい場合はsharedManagerを呼ぶ前にshowBluetoothDialogメソッドでNOを指定して下さい。  
-    > ※詳細は[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/doc/appledoc/html/Classes/BCLManager.html#//api/name/showBluetoothDialog:)をご確認ください 
+    > ※詳細は[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/v2_0_1/doc/appledoc/html/Classes/BCLManager.html#//api/name/showBluetoothDialog:)をご確認ください 
 
 1. バージョン１系から2系への移行方法を教えてください  
     > [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))をご確認ください 
