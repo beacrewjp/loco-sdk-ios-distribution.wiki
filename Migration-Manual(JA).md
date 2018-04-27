@@ -1,4 +1,8 @@
-## LocoSDK Ver1からLocoSDK Ver2への移行方法
+## 目次
+
+- [LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法](#locosdk-ver1xからlocosdk-ver201への移行方法)
+
+## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 PodfileとBeacrewLocoディレクトリをコピーします
