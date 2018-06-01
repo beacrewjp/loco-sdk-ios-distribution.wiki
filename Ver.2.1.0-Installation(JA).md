@@ -28,7 +28,7 @@ https://guides.cocoapods.org/using/troubleshooting#installing-cocoapods
 ## SDKのインポート
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
+Podfileをコピーします
 
 2. Podfileをエディタで開き、targetで指定されているプロジェクト名を  
 ご利用になるプロジェクトの名（.xcodeprojの前半部分）に変更し上書き保存します。
@@ -36,7 +36,7 @@ PodfileとBeacrewLocoディレクトリをコピーします
     例) ご利用になるプロジェクト名がMyApplication.xcodeprojの場合  
           `taget ‘TargetProject’ do`　→　`target ‘MyApplication’ do`へ変更します。
  
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ  
 移動します。
 
 4. 下記コマンドを実行し、CocoaPodsによるインポートを行います。  
@@ -52,12 +52,13 @@ PodfileとBeacrewLocoディレクトリをコピーします
 
 ## SDKをアップデートする場合
 
-1. プロジェクトに配置しているPodfileとBeacrewLocoディレクトリを新しいバージョンの物と入れ替えます。
+1. プロジェクトに配置しているPodfileを新しいバージョンの物と入れ替えます。
 
-2. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
+2. インストール時と同様にtargetの指定を変更します。
 
-3. 下記コマンドを実行し、CocoaPodsによりアップデートを行います。  
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによりアップデートを行います。  
 
     `$ pod update`
 
