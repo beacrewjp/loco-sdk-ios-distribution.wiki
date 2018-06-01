@@ -27,6 +27,9 @@ https://guides.cocoapods.org/using/troubleshooting#installing-cocoapods
 
 ## SDKのインポート
 
+※Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました 
+frameworkファイルの手動コピーは不要となります。
+
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 Podfileをコピーします
 
@@ -51,6 +54,9 @@ Podfileをコピーします
 <br>
 
 ## SDKをアップデートする場合
+
+※Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました 
+frameworkファイルの手動コピーは不要となります。
 
 1. プロジェクトに配置しているPodfileを新しいバージョンの物と入れ替えます。
 
