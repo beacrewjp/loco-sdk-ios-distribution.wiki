@@ -5,4 +5,4 @@
 ###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/dist/)
 ###### [FAQ(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/FAQ(JA))
 ###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))
-###### [Sample SourceCode](https://github.com/beacrewjp/loco-sample-ios/wiki/)
+###### [Sample SourceCode(JA)](https://github.com/beacrewjp/loco-sample-ios/wiki/)
