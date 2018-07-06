@@ -15,6 +15,7 @@
     ` $ sudo gem install –n /usr/local/bin cocoapods`
 
     * HighSierraの場合は以下
+
     `$ sudo gem install cocoapods -n /usr/local/bin`
 
 2.	インストールが終了したら下記コマンドを実行
