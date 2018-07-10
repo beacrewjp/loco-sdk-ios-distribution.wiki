@@ -14,7 +14,7 @@
 
     ` $ sudo gem install –n /usr/local/bin cocoapods`
 
-    * HighSierraの場合は以下
+    * macOS HighSierraの場合は以下を指定します
 
     `$ sudo gem install cocoapods -n /usr/local/bin`
 
