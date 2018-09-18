@@ -3,16 +3,21 @@
 - [LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法](#locosdk-ver1xからlocosdk-ver201への移行方法)
 - [LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法](#locosdk-ver200からlocosdk-ver201への移行方法)
 - [LocoSDK Ver2.1.0への移行方法](#locosdk-ver210への移行方法)
+- [LocoSDK Ver2.2.0への移行方法](#locosdk-ver220への移行方法)
 
 ## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 PodfileとBeacrewLocoディレクトリをコピーします
 
-2. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
 移動します。
 
-3. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
 
     `$ pod update`
 
@@ -21,10 +26,14 @@ PodfileとBeacrewLocoディレクトリをコピーします
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 PodfileとBeacrewLocoディレクトリをコピーします
 
-2. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
 移動します。
 
-3. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
 
     `$ pod update`
 
@@ -36,8 +45,40 @@ frameworkファイルの手動コピーは不要となります。
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 Podfileをコピーします
 
-2. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
 
-3. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
 
     `$ pod update`
+
+## LocoSDK Ver2.2.0への移行方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+5. Ver2.2.0ではBCLInitStateがBCLStateへと変更された為、既存コード内で  
+使用している箇所が有りましたら修正して下さい。また同時に  
+`- (void)didChangeInitStatus:(BCLInitState)status`  
+デリゲートメソッドが、  
+`- (void)didChangeStatus:(BCLState)status`  
+へと変更となっています。こちらも合わせて修正して下さい。
+
+6. Ver2.2.0ではアクションの発生源がデリゲートメソッド内で直ぐに判定できる様  
+`- (void)didActionCalled:(BCLAction *)action`  
+デリゲートメソッドへ発生源の情報が引数として追加され、  
+`- (void)didActionCalled:(BCLAction *)action type:(NSString *)type source:(id)source`  
+へと変更されています。ソースコード中の該当箇所を修正して下さい。
