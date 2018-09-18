@@ -190,27 +190,25 @@ delegateプロトコルを通して取得できます。
     [BCLManager sharedManager].delegate = self;
 }
 
-3. 同クラス内に didActionCalled: メソッドを追加
-- (void)didActionCalled:(BCLAction *)action {
+3. 同クラス内に didActionCalled メソッドを追加
+- (void)didActionCalled:(BCLAction *)action type:(NSString *)type source:(id)source {
     // アクション発生時の処理をここに実装
-    // 下記の例ではアクションパラメータ"type"にアクションの種別が
-    // パラメータpage,pushに各アクション実行時に使用する情報が格納してある場合を想定しています
+    // 下記の例ではアクションパラメータ"kind"にアクションの種別が
+    // パラメータ"page"もしくは"push"に各アクション実行時に使用する情報がサーバへ設定されている場合を想定しています
     NSMutableDictionary *mdic = [NSMutableDictionary dictionary];
     for (BCLParam *param in action.params) {
         [mdic setObject:param.value forKey:param.key];
     }
-    NSString *type = mdic[@"type"];
-    if ([type isEqualToString:@"web"]) {
+    NSString *kind = mdic[@"kind"];
+    if ([kind isEqualToString:@"web"]) {
         NSString *page = mdic[@"page"];
         [self showPage:page];
-    } else if ([type isEqualToString:@"push"]) {
+    } else if ([kind isEqualToString:@"push"]) {
         NSString *message = mdic[@"message"];
         [self pushMessage:message];
     }
 }
 ```
-didRangeBeacons:の間隔は  
-Core Location FrameworkのBeacon Rangingと同様に毎秒単位となっています。
 
 <br>
 
