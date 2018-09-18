@@ -57,6 +57,9 @@ Podfileをコピーします
 
 ## LocoSDK Ver2.2.0への移行方法
 
+Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
+frameworkファイルの手動コピーは不要となります。
+
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 Podfileをコピーします
 
