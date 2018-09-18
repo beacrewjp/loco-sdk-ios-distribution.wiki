@@ -1,0 +1,306 @@
+# 導入マニュアル
+
+## 対応バージョン
+
+本SDKを利用可能なiOSのバージョンはiOS9.0以降となっております。
+
+## LocoSDKをご利用頂くには
+
+LocoSDKをご利用頂くには、Locoの利用契約が必要となっております。
+また、契約後に管理画面を解放致しますので、そちらを利用してビーコン等の設定が必要になります。
+
+## CocoaPodsのインストール
+
+* 既にCocoaPodsをご使用の場合は次のステップへ進んでください。
+
+1.	ターミナルを起動し、下記コマンドを実行
+
+    ` $ sudo gem install –n /usr/local/bin cocoapods`
+
+    * macOS HighSierraの場合は以下を指定します
+
+    `$ sudo gem install cocoapods -n /usr/local/bin`
+
+2.	インストールが終了したら下記コマンドを実行
+
+    ` $ pod setup`
+
+上記の手順によりCocoaPodsが利用可能になります。  
+CocoaPodsのインストールが正常に終了しない場合は下記の公式サイトを参照してください。
+
+https://guides.cocoapods.org/using/troubleshooting#installing-cocoapods
+
+<br>
+
+## SDKのインポート
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+    ※Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました  
+    frameworkファイルの手動コピーは不要となります。
+
+2. Podfileをエディタで開き、targetで指定されているプロジェクト名を  
+ご利用になるプロジェクトの名（.xcodeprojの前半部分）に変更し上書き保存します。
+
+    例) ご利用になるプロジェクト名がMyApplication.xcodeprojの場合  
+          `taget ‘TargetProject’ do`　→　`target ‘MyApplication’ do`へ変更します。
+ 
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ  
+移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるインポートを行います。  
+
+    `$ pod install`
+    
+5. インポートが正常に終了すると同階層にインポートを行ったプロジェクトと同名の  
+.xcworkspaceファイルが生成されます。
+
+以降は.xcworkspaceを指定してXcodeを立ち上げることによりSDKが利用可能となります。
+
+<br>
+
+## SDKをアップデートする場合
+
+1. プロジェクトに配置しているPodfileを新しいバージョンの物と入れ替えます。
+
+    ※Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました  
+    frameworkファイルの手動コピーは不要となります。
+
+2. インストール時と同様にtargetの指定を変更します。
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによりアップデートを行います。  
+
+    `$ pod update`
+
+<br>
+
+## Info.plistにキーを設定する
+
+### 1.	位置情報サービスへのアクセス許可
+
+#### iOS10以前
+Locoでは位置情報へのアクセスを（常に許可）状態で必要としますので  
+ご利用になるプロジェクトのInfo.plistへ以下のキーを設定する必要があります。
+
+|項目  |                 値              |
+|:-----|:-------------------------------|
+|key	 |NSLocationAlwaysUsageDescription|
+|string|`#使用目的`                      |
+
+`#使用目的`には、どのような目的で位置情報を使用するかを記述して下さい。  
+設定した文言はアプリ起動後にユーザーへの許可を求めるダイアログに表示されます。  
+例としては、「ビーコンへの接近を検知する為に位置情報を使用します」  
+「位置情報に基づいた情報の配信に使用します」等の文言を設定します。  
+
+XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし  
+`Privacy – Location Always Usage Description`を選択し、文言を設定して下さい。
+
+#### iOS11
+
+iOS11では位置情報のへのアクセスを（常に許可）と（使用中のみ許可）のどちらで利用するか  
+必ず選択する仕様となりました。従いまして、ご利用になるプロジェクトのInfo.plistへ  
+以下の２つのキーを設定する必要があります。
+
+|項目  |                 値              |
+|:-----|:-------------------------------|
+|key	 |NSLocationAlwaysAndWhenInUseUsageDescription|
+|string|`#使用目的`|                     |
+
+|項目  |                 値              |
+|:-----|:-------------------------------|
+|key	 |NSLocationWhenInUseUsageDescription|
+|string|`#使用目的`|       
+
+`#使用目的`には、どのような目的で位置情報を使用するかを記述して下さい。  
+設定した文言はアプリ起動後にユーザーへの許可を求めるダイアログに表示されます。  
+例としては、「ビーコンへの接近を検知する為に位置情報を使用します」  
+「位置情報に基づいた情報の配信に使用します」等の文言を設定します。 
+
+XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし、  
+`Privacy – Location When In Use And Always Usage Description`と  
+`Privacy – Location When In Use Usage Description`の２つの項目を選択し  
+文言を設定して下さい。
+
+**<重要>  
+ユーザーが位置情報の利用を（使用中のみ許可）に設定した場合 Region Monitoringによるイベントが発生しなくなります。この場合、リージョンイン、リージョンアウトにアクションを設定していてもアクションイベントが呼ばれなくなり、アプリがフォアグラウンドで無いとビーコンを検知する事が出来なくなります。**  
+
+* iOS10以前のバージョンにも対応する場合は上記に加え、前段のNSLocationAlwaysUsageDescriptionキーも設定する必要があります。
+
+### 2.	Bluetoothインターフェースへのアクセス許可
+
+#### iOS10以降
+
+Locoでは周辺ビーコンの電池残量を把握する為、Bluetoothインターフェースへのアクセスを  
+行いますので、ご利用になるプロジェクトのInfo.plistへ以下のキーを設定する必要があります。
+
+|項目  |                 値              |
+|:-----|:-------------------------------|
+|key	 |NSBluetoothPeripheralUsageDescription|
+|string|`#使用目的`|       
+
+`#使用目的`には、お使いになるアプリで他にBluetoothインターフェースを使用していなければ  
+「ビーコンの電池残量の取得に使用します」等の文言を設定して下さい。  
+
+設定した文言はアプリ起動後にユーザーへの許可を求めるダイアログに表示されます。
+
+XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし  
+`Privacy – Bluetooth Peripheral Usage Description`を選択し、文言を設定して下さい。
+
+<br>
+
+## アプリにLocoを追加する
+
+以下の記述をソースコードに追加して使用します。
+
+1. LocoモジュールをUIViewControllerサブクラスかUIApplicationDelegateサブクラスへ  
+インポートします。
+
+    `#import <BeacrewLoco/BeacrewLoco.h>`
+
+2. 初期化メソッドを実行
+
+    通常は`viewDidLoad`メソッドか`application:didFinishLaunchingWithOptions:`メソッドを使用します。  
+
+    `[[BCLManager sharedManager] initWithApiKey:apiKey autoScan:YES];`   
+    ※apiKeyには配布されたAPIキー文字列をセットして下さい
+
+上記の手順によりサーバから必要な情報が取り込まれ  
+ビーコンの検知（Beacon RangingおよびRegion Monitoring）とロギングが  
+自動的に開始されます。
+
+* 端末の Bluetooth 設定が OFF にされている場合、初期化時に Bluetooth の設定変更を促すダイアログが表示されますが、[BCLManager showBluetoothDialog:NO]を初期化前に呼び出す事により抑制する事が出来ます。
+
+<br>
+
+## SDKの実装例1 - 発生したアクションの情報を取得する
+
+管理コンソールにてビーコン検知、リージョン進入、リージョン退出に割り当てられたアクションの情報は  
+delegateプロトコルを通して取得できます。  
+
+```
+1. 使用するクラスにデリゲートのプロトコルを宣言
+@interface MyViewController : UIViewController <BCLManagerDelegate>
+
+2. 使用するクラス内でデリゲートを指定
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [BCLManager sharedManager].delegate = self;
+}
+
+3. 同クラス内に didActionCalled: メソッドを追加
+- (void)didActionCalled:(BCLAction *)action {
+    // アクション発生時の処理をここに実装
+    // 下記の例ではアクションパラメータ"type"にアクションの種別が
+    // パラメータpage,pushに各アクション実行時に使用する情報が格納してある場合を想定しています
+    NSMutableDictionary *mdic = [NSMutableDictionary dictionary];
+    for (BCLParam *param in action.params) {
+        [mdic setObject:param.value forKey:param.key];
+    }
+    NSString *type = mdic[@"type"];
+    if ([type isEqualToString:@"web"]) {
+        NSString *page = mdic[@"page"];
+        [self showPage:page];
+    } else if ([type isEqualToString:@"push"]) {
+        NSString *message = mdic[@"message"];
+        [self pushMessage:message];
+    }
+}
+```
+didRangeBeacons:の間隔は  
+Core Location FrameworkのBeacon Rangingと同様に毎秒単位となっています。
+
+<br>
+
+## SDKの実装例2 - Rangingで検知されたビーコンの情報を取得する
+
+アプリがフォアグラウンド時に動作可能なBeacon Rangingで検知されたビーコンの情報は  
+delegateプロトコルを通して取得できます。  
+なおLocoのSDKで検知可能なビーコンは、管理画面に登録されているものに限られます。
+
+```
+1. 使用するクラスにデリゲートのプロトコルを宣言
+@interface MyViewController : UIViewController <BCLManagerDelegate>
+
+2. 使用するクラス内でデリゲートを指定
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [BCLManager sharedManager].delegate = self;
+}
+
+3. 同クラス内に didRangeBeacons: メソッドを追加
+- (void)didRangeBeacons:(NSArray<BCLBeacon*> *)beacons {
+    // Rangingで検知したBeaconについての処理をここに実装
+    for (BCLBeacon *beacon in beacons) {
+        NSLog(@”ranged: %@”, beacon.localName);
+    }
+}
+```
+didRangeBeacons:の間隔は  
+Core Location FrameworkのBeacon Rangingと同様に毎秒単位となっています。
+
+<br>
+
+## SDKの実装例3 - Region MonitoringでリージョンへのIn/Out情報を取得する
+
+アプリがバックグラウンド時でも動作可能なRegion Monitoringにて  
+リージョンIn/Out情報を取得するには、delegateプロトコルを通して取得します。  
+
+なお、アプリが全く立ち上がっていない状態（`*1`）でも  
+Region Monitoringでアプリは一時的にバックグラウンド状態で立ち上がりますので  
+リージョンIn/Outに伴うdelegateはUIApplicationDelegateサブクラスへの実装が推奨されます。
+
+`*1`: App Switcher一覧に表示されていないTerminated状態
+
+```
+1. 使用するクラスにデリゲートのプロトコルを宣言
+@interface AppDelegate : UIApplicationDelegate <BCLManagerDelegate>
+
+2. 使用するクラス内でデリゲートを指定
+- (BOOL)application:(UIApplication *)application 
+ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [BCLManager sharedManager].delegate = self;
+    return YES;
+}
+
+3. 同クラス内に didEnterRegion: および didExitRegion: メソッドを追加
+- (void)didEnterRegion:(BCLRegion *)region {
+    // Region Monitoringで検知したRegion Inについての処理をここに実装
+    // 例: ローカル通知でRegion INメッセージを表示
+    NSString *body = [NSString stringWithFormat:@”%@ にようこそ！”, region.name];
+    UILocalNotification *notif = [[UILocalNotification alloc] init];
+    notif.fireDate = [NSDate date];
+    notif.alertBody = body;
+    [[UIApplication sharedApplication] scheduleLocalNotification:notif];
+}
+
+- (void)didExitRegion:(BCLRegion *)region {
+    // Region Monitoringで検知したRegion Outについての処理をここに実装
+}
+```
+
+<br>
+
+## SDKの実装例4 – EventLogにアプリの操作ログを記録する
+
+Rangingで自動的に得られるBeaconLogと、アプリ上での操作ログを紐付けることで  
+ユーザが操作した時間に加えてロケーションと絡めた分析への応用が可能です。  
+EventLogを用いると、アプリからSDKに対して好きなタイミングで  
+任意の文字列を記録することができます。
+
+```
+1. ログを記録したい処理の中に addEventLog:value: メソッドを追加します。
+- (IBAction)cancelButtonPushed {
+   // 通常の処理
+   // [self cancelMethod];
+
+   // 追加：Locoにキャンセル操作ログを記録する
+   [[BCLManager sharedManager] addEventLog:@”mainView” value:@”cancel”]; 
+}
+```
+
+記録されたEventLogはSDK内で蓄積し定期的にサーバに送信されるので  
+別途送信処理を実装する必要はありません。  
+またサーバに蓄積されたEventLogはAPIから取得可能です。
