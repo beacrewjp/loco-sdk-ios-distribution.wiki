@@ -4,6 +4,7 @@
 - [LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法](#locosdk-ver200からlocosdk-ver201への移行方法)
 - [LocoSDK Ver2.1.0への移行方法](#locosdk-ver210への移行方法)
 - [LocoSDK Ver2.2.0への移行方法](#locosdk-ver220への移行方法)
+- [LocoSDK Ver2.3.0への移行方法](#locosdk-ver230への移行方法)
 
 ## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
