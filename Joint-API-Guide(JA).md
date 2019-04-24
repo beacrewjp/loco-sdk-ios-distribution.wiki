@@ -41,6 +41,7 @@ Device Log は、ユーザ端末の機種・OS・BlueToothの状態・Wifiの状
 ### Device Logs API の出力
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード|
@@ -83,6 +84,7 @@ Region Log はリージョンモニタリングイベント発生時に、ログ
 ### Region Logs API の出力
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード|
@@ -120,6 +122,7 @@ Beacon Log はビーコンレンジングイベント発生時に、ログデー
 ### Beacon Logs API の出力
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -161,6 +164,7 @@ Event Log を用いると、アプリからSDKに対して好きなタイミン�
 ### Event Logs API の出力
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -198,6 +202,7 @@ BatteryLogデータを用いると各ビーコンの電池残量を取得する�
 ### Battery Logs API の出力
 
 返却データ（JSON形式）
+
 |項目|型|説明
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -233,6 +238,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Clusters API の出力（一覧）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -263,6 +269,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Clusters API の出力（詳細）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -284,6 +291,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Actions API の出力（一覧）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -312,6 +320,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Actions API の出力（詳細）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -331,6 +340,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Regions API の出力（一覧）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -360,6 +370,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Regions API の出力（詳細）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード
@@ -380,6 +391,7 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 ### Beacons API の出力（一覧）
 
 返却データ（JSON形式）
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード|
@@ -419,7 +431,8 @@ Clusters, Beacons, Regions, Actions APIは、各種ログに出力されるClust
 
 ### Beacons API の出力（詳細）
 
-返却データ（JSON形式）
+返却データ（JSON形式）  
+
 |項目|型|説明|
 |-|-|-|
 |code|数値|HTTPステータスコード|
