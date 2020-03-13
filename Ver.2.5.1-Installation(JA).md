@@ -131,7 +131,7 @@ XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし、
 
 ### 2.	Bluetoothインターフェースへのアクセス許可
 
-#### iOS10以降
+#### iOS10以降 iOS13以前
 
 Locoでは周辺ビーコンの電池残量を把握する為、Bluetoothインターフェースへのアクセスを  
 行いますので、ご利用になるプロジェクトのInfo.plistへ以下のキーを設定する必要があります。
@@ -148,6 +148,26 @@ Locoでは周辺ビーコンの電池残量を把握する為、Bluetoothイン�
 
 XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし  
 `Privacy – Bluetooth Peripheral Usage Description`を選択し、文言を設定して下さい。
+
+#### iOS13以降
+
+iOS13ではCoreBluetoothの全てのAPIが実行時にユーザーへの許可を必要とする様になりました。
+
+Locoでは周辺ビーコンの電池残量を把握する為、Bluetoothインターフェースへのアクセスを  
+行いますので、ご利用になるプロジェクトのInfo.plistへ以下のキーを設定する必要があります。
+
+|項目  |                 値              |
+|:-----|:-------------------------------|
+|key	 |NSBluetoothAlwaysUsageDescription|
+|string|`#使用目的`|       
+
+`#使用目的`には、お使いになるアプリで他にBluetoothインターフェースを使用していなければ  
+「ビーコンの電池残量の取得に使用します」等の文言を設定して下さい。  
+
+設定した文言はアプリ起動後にユーザーへの許可を求めるダイアログに表示されます。
+
+XcodeでInfo.plistを編集する場合は+ボタンで項目を増やし  
+`Privacy – Bluetooth Always Usage Description`を選択し、文言を設定して下さい。
 
 <br>
 
