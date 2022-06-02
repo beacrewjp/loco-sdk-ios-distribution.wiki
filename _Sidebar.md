@@ -7,5 +7,5 @@
 ###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))
 ###### [Sample SourceCode(JA)](https://github.com/beacrewjp/loco-sample-ios/wiki)
 ###### [Using Firebase Analytics(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Using-Firebase-Analytics(JA))
-###### [Notes already using Realm in your project(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Notes-already-using-Realm-in-your-project(JA)
+###### [Notes already using Realm in your project(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Notes-already-using-Realm-in-your-project(JA))
 ###### [Notes when using on iOS13(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Notes-when-using-on-iOS13(JA))
