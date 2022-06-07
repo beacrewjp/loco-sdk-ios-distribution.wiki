@@ -29,4 +29,5 @@ config.objectTypes = [Company.self, Employee.self]
 ## Loco側のRealmでマイグレーションが失敗してしまう場合
 
 何らかの理由（上記オブジェクト制限などをしていなかった場合など）で、Loco側のRealmでマイグレーションが発生し、動作が止まってしまう場合は、BCLManagerの生成前（sharedManager呼び出し前）にdeleteRealmIfMigrationNeededメソッドでYESを設定してから生成する事によりデータベースファイルを初期化する事が出来ます。  
+
 ※この処理を実行した場合、LocoSDKにより生成されるデバイスIDが初期化され、別の値になります。また、内部に保持していたサーバー未送信のログ情報も失われます。
