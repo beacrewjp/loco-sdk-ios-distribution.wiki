@@ -206,7 +206,7 @@ PodfileとBeacrewLocoディレクトリをコピーします
 2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
 プロジェクトで使用するターゲット名へ変更します  
 （初期状態では'TargetProject'となっています）  
-また、BeacrewLoco の pod 設定行を以下の様に書き換えます
+また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
   pod 'BeacrewLoco', :path => 'BeacrewLoco'
 
 3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
