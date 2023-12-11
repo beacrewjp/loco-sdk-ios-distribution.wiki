@@ -1,5 +1,5 @@
-###### Lastest Version(2.6.1.1)
-###### [Installation(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.6.1.1-Installation(JA))
+###### Lastest Version(2.6.2)
+###### [Installation(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.6.2-Installation(JA))
 ###### [API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/v2_6_1/doc/appledoc/html/)
 ###### [Error Reference(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.6.1-ErrorCode(JA))
 ###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/dist/)
