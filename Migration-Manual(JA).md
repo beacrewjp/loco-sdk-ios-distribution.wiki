@@ -216,3 +216,36 @@ PodfileとBeacrewLocoディレクトリをコピーします
 
     `$ pod update`
 
+
+## LocoSDK Ver2.6.2への移行方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+## LocoSDK Ver2.6.2へ手動でアップデートを行う方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+PodfileとBeacrewLocoディレクトリをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）  
+また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
+  pod 'BeacrewLoco', :path => 'BeacrewLoco'
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
