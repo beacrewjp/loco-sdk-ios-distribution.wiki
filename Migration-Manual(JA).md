@@ -11,6 +11,8 @@
 - [LocoSDK Ver2.6.1への移行方法](#locosdk-ver261への移行方法)
 - [LocoSDK Ver2.6.1.1への移行方法](#locosdk-ver2611への移行方法)
 - [LocoSDK Ver2.6.1.1へ手動でアップデートを行う方法](#locosdk-ver2611へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.6.2への移行方法](#locosdk-ver262への移行方法)
+- [LocoSDK Ver2.6.2へ手動でアップデートを行う方法](#locosdk-ver262へ手動でアップデートを行う方法)
 
 ## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
