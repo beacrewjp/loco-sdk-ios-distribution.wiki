@@ -304,20 +304,17 @@ EventLogを用いると、アプリからSDKに対して好きなタイミング
 }
 ```
 
-ケース2. アプリで管理しているユーザー情報とLocoのデバイスIDの紐付けをログとして記録することで
-アプリ側で保持しているユーザー属性とビーコン・リージョンログと絡める事により、特定位置で活動しているユーザーの傾向などの分析に活用する事が可能になります  
+ケース2. アプリで管理しているユーザーIDをLocoのイベントログとして記録することでLocoのデバイスIDと共にログとして記録される為
+アプリ側で保持しているユーザー属性とビーコン・リージョンログの情報を、アプリユーザーIDとLocoデバイスIDを使って付き合わせる事が可能になり
+特定位置で活動しているユーザー属性の傾向などの分析に活用する事が可能になります  
 ```
-アプリのユーザー情報とLocoデバイスIDが取得できる状態である事を確認し、addEventLog:value: メソッドを追加します
-- (void)initializeFinished {
+LocoSDKの初期化が完了しており、アプリのユーザー情報が取得できる状態である事を前提に addEventLog:value: メソッドを使用してログを記録します
+- (void)loggingUserID（LocoSDKの初期化完了後、メイン画面のスタート時などに実行しておく） {
    // アプリのユーザーID取得
    NSString *userId = [（アプリのユーザーID取得処理）];
-   // LocoのデバイスID取得
-   NSString *deviceId = [[[BCLManager sharedManager] getDeviceId];
-   // ２つを区切り文字でつなげる
-   NSString *userDeviceMatch = [NSString stringWithFormat:@"%@:%@", userId, deviceId];
 
-   // LocoにユーザーIDとデバイスIDの紐付け情報を記録する
-   [[BCLManager sharedManager] addEventLog:@”USER_DEVICE_MATCH” value:userDeviceMatch]; 
+   // LocoのイベントログとしてアプリのユーザーIDを記録する
+   [[BCLManager sharedManager] addEventLog:@”APP_USER_ID” value:userId]; 
 }
 ```
 
