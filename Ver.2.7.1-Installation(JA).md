@@ -287,21 +287,37 @@ Region Monitoringでアプリは一時的にバックグラウンド状態で立
 
 <br>
 
-## SDKの実装例4 – EventLogにアプリの操作ログを記録する
+## SDKの実装例4 – EventLogを活用して任意の情報を記録する
 
-Rangingで自動的に得られるBeaconLogと、アプリ上での操作ログを紐付けることで  
-ユーザが操作した時間に加えてロケーションと絡めた分析への応用が可能です。  
 EventLogを用いると、アプリからSDKに対して好きなタイミングで  
-任意の文字列を記録することができます。
+任意の文字列を記録することが出来ますので、記録されたログを使用した分析などに活用できます。
 
+ケース1. アプリ上での操作のログを記録することで、ビーコン・リージョンログと絡め、特定位置でのユーザー行動に活用する事が可能になります  
 ```
-1. ログを記録したい処理の中に addEventLog:value: メソッドを追加します。
+ログを記録したい処理の中に addEventLog:value: メソッドを追加します。
 - (IBAction)cancelButtonPushed {
    // 通常の処理
-   // [self cancelMethod];
+   [self cancelMethod];
 
    // 追加：Locoにキャンセル操作ログを記録する
    [[BCLManager sharedManager] addEventLog:@”mainView” value:@”cancel”]; 
+}
+```
+
+ケース2. アプリで管理しているユーザー情報とLocoのデバイスIDの紐付けをログとして記録することで
+アプリ側で保持しているユーザー属性とビーコン・リージョンログと絡める事により、特定位置で活動しているユーザーの傾向などの分析に活用する事が可能になります  
+```
+アプリのユーザー情報とLocoデバイスIDが取得できる状態である事を確認し、addEventLog:value: メソッドを追加します
+- (void)initializeFinished {
+   // アプリのユーザーID取得
+   NSString *userId = [（アプリのユーザーID取得処理）];
+   // LocoのデバイスID取得
+   NSString *deviceId = [[[BCLManager sharedManager] getDeviceId];
+   // ２つを区切り文字でつなげる
+   NSString *userDeviceMatch = [NSString stringWithFormat:@"%@:%@", userId, deviceId];
+
+   // LocoにユーザーIDとデバイスIDの紐付け情報を記録する
+   [[BCLManager sharedManager] addEventLog:@”USER_DEVICE_MATCH” value:userDeviceMatch]; 
 }
 ```
 
