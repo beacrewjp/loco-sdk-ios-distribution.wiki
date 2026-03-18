@@ -19,6 +19,8 @@
 - [LocoSDK Ver2.7.1へ手動でアップデートを行う方法](#locosdk-ver271へ手動でアップデートを行う方法)
 - [LocoSDK Ver2.8.0への移行方法](#locosdk-ver280への移行方法)
 - [LocoSDK Ver2.8.0へ手動でアップデートを行う方法](#locosdk-ver280へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.8.1への移行方法](#locosdk-ver281への移行方法)
+- [LocoSDK Ver2.8.1へ手動でアップデートを行う方法](#locosdk-ver281へ手動でアップデートを行う方法)
 
 ## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
@@ -358,7 +360,6 @@ Podfileをコピーします
   
    ※LocoSDK Ver2.8.0をご使用になる場合、シミュレーター用バイナリはx86_64でのご利用になります  
      Apple Silicon搭載Macでご使用になる場合、シミュレーターはRosetta 2経由となります  
-     シミュレーターでのarm64バイナリのご利用は近日中にxcframeworkを利用した形式で公開予定です  
 
    ※LocoSDK Ver2.8.0では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
@@ -384,8 +385,51 @@ PodfileとBeacrewLocoディレクトリをコピーします
   
    ※LocoSDK Ver2.8.0をご使用になる場合、シミュレーター用バイナリはx86_64でのご利用になります  
      Apple Silicon搭載Macでご使用になる場合、シミュレーターはRosetta 2経由となります  
-     シミュレーターでのarm64バイナリのご利用は近日中にxcframeworkを利用した形式で公開予定です  
 
    ※LocoSDK Ver2.8.0では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+     Podfileでの指定をv10.46.0以降を使用するように変更しています。  
+     お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
+
+## LocoSDK Ver2.8.1への移行方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+   ※該当バージョンが見つからない場合は下記コマンドを実行し、リポジトリを更新して下さい。  
+    `$ pod repo update`
+  
+   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+     Podfileでの指定をv10.46.0以降を使用するように変更しています。  
+     お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
+
+## LocoSDK Ver2.8.1へ手動でアップデートを行う方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+PodfileとBeacrewLocoディレクトリをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）  
+また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
+  pod 'BeacrewLoco', :path => 'BeacrewLoco'
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+  
+   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
