@@ -23,13 +23,13 @@ LocoSDK v2.8.2 は Swift Package Manager を利用してプロジェクトへイ
 
 4. 検索結果にloco-sdk-ios-distributionが表示されたら、それを選択します。
     
-5. Dependency Rule は、そのまま、「Branch」、「master」を指定していただげれば、最新の物をインポートする事が出来ます。  
+5. Dependency Rule は、「Up to Next Major Version」、「2.8.2」を指定していただく事を推奨いたします。  
 
 6. 右下の [Add Package] をクリックします。
 
-7. ライブラリ内のどのパッケージをどのターゲット（アプリ本体など）に追加するか確認する画面が出るので、選択して下さい。  
+7. ライブラリ内のどのパッケージをどのターゲット（アプリ本体など）に追加するかを確認する画面が出るので、選択して下さい。  
 
-8. 再度 [Add Package] をクリックすると、プロジェクトの「Package Dependencies」セクションにBeacrewLocoライブラリと依存ライブラリであるRealmとRealmDatabaseが追加されます。  
+8. 再度 [Add Package] をクリックすると、プロジェクトの「Package Dependencies」セクションにBeacrewLocoライブラリと依存ライブラリであるRealm、RealmDatabaseが追加されます。  
 
     ※Locoフレームワークでは内部データベースとしてRealmを使用しております。既にプロジェクト内でRealmを使用している場合は  
     通常はSPMが自動的に適合するバージョンを選択してインストールを行いますが、問題が発生した場合はお問い合わせ下さい。  
