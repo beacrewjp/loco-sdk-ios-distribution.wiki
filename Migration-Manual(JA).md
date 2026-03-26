@@ -1,266 +1,57 @@
 ## 目次
 
-- [LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法](#locosdk-ver1xからlocosdk-ver201への移行方法)
-- [LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法](#locosdk-ver200からlocosdk-ver201への移行方法)
-- [LocoSDK Ver2.1.0への移行方法](#locosdk-ver210への移行方法)
-- [LocoSDK Ver2.2.0への移行方法](#locosdk-ver220への移行方法)
-- [LocoSDK Ver2.3.0への移行方法](#locosdk-ver230への移行方法)
-- [LocoSDK Ver2.4.0への移行方法](#locosdk-ver240への移行方法)
-- [LocoSDK Ver2.5.1への移行方法](#locosdk-ver251への移行方法)
-- [LocoSDK Ver2.6.0への移行方法](#locosdk-ver260への移行方法)
-- [LocoSDK Ver2.6.1への移行方法](#locosdk-ver261への移行方法)
-- [LocoSDK Ver2.6.1.1への移行方法](#locosdk-ver2611への移行方法)
-- [LocoSDK Ver2.6.1.1へ手動でアップデートを行う方法](#locosdk-ver2611へ手動でアップデートを行う方法)
-- [LocoSDK Ver2.6.2への移行方法](#locosdk-ver262への移行方法)
-- [LocoSDK Ver2.6.2へ手動でアップデートを行う方法](#locosdk-ver262へ手動でアップデートを行う方法)
-- [LocoSDK Ver2.7.0への移行方法](#locosdk-ver270への移行方法)
-- [LocoSDK Ver2.7.0へ手動でアップデートを行う方法](#locosdk-ver270へ手動でアップデートを行う方法)
-- [LocoSDK Ver2.7.1への移行方法](#locosdk-ver271への移行方法)
-- [LocoSDK Ver2.7.1へ手動でアップデートを行う方法](#locosdk-ver271へ手動でアップデートを行う方法)
-- [LocoSDK Ver2.8.0への移行方法](#locosdk-ver280への移行方法)
-- [LocoSDK Ver2.8.0へ手動でアップデートを行う方法](#locosdk-ver280へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.8.2への移行方法](#locosdk-ver282への移行方法)
 - [LocoSDK Ver2.8.1への移行方法](#locosdk-ver281への移行方法)
 - [LocoSDK Ver2.8.1へ手動でアップデートを行う方法](#locosdk-ver281へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.8.0への移行方法](#locosdk-ver280への移行方法)
+- [LocoSDK Ver2.8.0へ手動でアップデートを行う方法](#locosdk-ver280へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.7.1への移行方法](#locosdk-ver271への移行方法)
+- [LocoSDK Ver2.7.1へ手動でアップデートを行う方法](#locosdk-ver271へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.7.0への移行方法](#locosdk-ver270への移行方法)
+- [LocoSDK Ver2.7.0へ手動でアップデートを行う方法](#locosdk-ver270へ手動でアップデートを行う方法)
+- [LocoSDK Ver2.6.2への移行方法](#locosdk-ver262への移行方法)
+- [LocoSDK Ver2.6.2へ手動でアップデートを行う方法](#locosdk-ver262へ手動でアップデートを行う方法)
 
-## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
+## LocoSDK Ver2.8.2への移行方法
 
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
+LocoSDK v2.8.2 は Swift Package Manager を利用してプロジェクトへインポートします。  
+cocoapodsを利用してv2.8.1以前のSDKをインポートしている場合は下記手順でプロジェクトより取り除いて下さい。  
 
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
+1. ターミナルを開き、古いSDKをご利用中の.xcworkspaceファイルと同階層へ移動します。  
 
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+2. 下記コマンドを実行し、CocoaPodsによってインポートされたライブラリを取り除きます。  
 
-    `$ pod update`
+    `$ pod deintegrate`
 
-## LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法
+　　※.xcworkspace、Podfile、Podfile.lockは以後、不要となるので削除しても問題ありません  
 
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
+3. ご利用になるプロジェクトの.xcodeprojファイルをXcodeで開きます  
 
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
+4. 上部メニューの [File] ＞ [Add Package Dependencies...] を選択します。  
+ 
+5. 画面右上の検索フィールドに、下記のLocoSDK iOSの公開リポジトリのURLを貼り付けます。  
 
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
+    `https://github.com/beacrewjp/loco-sdk-ios-distribution`
 
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+6. 検索結果にloco-sdk-ios-distributionが表示されたら、それを選択します。
+    
+7. Dependency Rule は、そのまま、「Branch」、「master」を指定していただげれば、最新の物をインポートする事が出来ます。  
 
-    `$ pod update`
+8. 右下の [Add Package] をクリックします。
 
-## LocoSDK Ver2.1.0への移行方法
+9. ライブラリ内のどのパッケージをどのターゲット（アプリ本体など）に追加するか確認する画面が出るので、選択して下さい。  
 
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
+10. 再度 [Add Package] をクリックすると、プロジェクトの「Package Dependencies」セクションにBeacrewLocoライブラリと依存ライブラリであるRealmとRealmDatabaseが追加されます。  
 
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
+    ※Locoフレームワークでは内部データベースとしてRealmを使用しております。既にプロジェクト内でRealmを使用している場合は  
+    通常はSPMが自動的に適合するバージョンを選択してインストールを行いますが、問題が発生した場合はお問い合わせ下さい。  
 
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
+    ※Realmの仕様により既存のスキーマ定義にLoco側で定義されているオブジェクトが入ってしまい、マイグレーション時に不具合を起こす場合が有ります。  
+    これを防ぐ為にはプログラム側で使用オブジェクトの制限を行う必要が有ります。  
+    詳細はドキュメント"プロジェクトで既にRealmを使用している場合の注意"を参照して下さい。  
 
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.2.0への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-5. Ver2.2.0ではBCLInitStateがBCLStateへと変更された為、既存コード内で  
-使用している箇所が有りましたら修正して下さい。また同時に  
-`- (void)didChangeInitStatus:(BCLInitState)status`  
-デリゲートメソッドが、  
-`- (void)didChangeStatus:(BCLState)status`  
-へと変更となっています。こちらも合わせて修正して下さい。
-
-6. Ver2.2.0ではアクションの発生源がデリゲートメソッド内で直ぐに判定できる様  
-`- (void)didActionCalled:(BCLAction *)action`  
-デリゲートメソッドへ発生源の情報が引数として追加され、  
-`- (void)didActionCalled:(BCLAction *)action type:(NSString *)type source:(id)source`  
-へと変更されています。ソースコード中の該当箇所を修正して下さい。
-
-## LocoSDK Ver2.3.0への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.4.0への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.5.1への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.6.0への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.6.1への移行方法
-
-Ver2.1.0より、CocoaPodsの公開リポジトリからBeacrewLocoを利用できる様になりました
-frameworkファイルの手動コピーは不要となります。
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.6.1.1への移行方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.6.1.1へ手動でアップデートを行う方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）  
-また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
-  pod 'BeacrewLoco', :path => 'BeacrewLoco'
-
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-
-## LocoSDK Ver2.6.2への移行方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.6.2へ手動でアップデートを行う方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）  
-また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
-  pod 'BeacrewLoco', :path => 'BeacrewLoco'
-
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.7.0への移行方法
+## LocoSDK Ver2.8.1への移行方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 Podfileをコピーします
@@ -277,48 +68,12 @@ Podfileをコピーします
 
    ※該当バージョンが見つからない場合は下記コマンドを実行し、リポジトリを更新して下さい。  
     `$ pod repo update`
-
-## LocoSDK Ver2.7.0へ手動でアップデートを行う方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-PodfileとBeacrewLocoディレクトリをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）  
-また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
-  pod 'BeacrewLoco', :path => 'BeacrewLoco'
-
-3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
-移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-## LocoSDK Ver2.7.1への移行方法
-
-1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
-Podfileをコピーします
-
-2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
-プロジェクトで使用するターゲット名へ変更します  
-（初期状態では'TargetProject'となっています）
-
-3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
-
-4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
-
-    `$ pod update`
-
-   ※該当バージョンが見つからない場合は下記コマンドを実行し、リポジトリを更新して下さい。  
-    `$ pod repo update`
-
-   ※LocoSDK Ver2.7.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+  
+   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
 
-## LocoSDK Ver2.7.1へ手動でアップデートを行う方法
+## LocoSDK Ver2.8.1へ手動でアップデートを行う方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 PodfileとBeacrewLocoディレクトリをコピーします
@@ -335,8 +90,8 @@ PodfileとBeacrewLocoディレクトリをコピーします
 4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
 
     `$ pod update`
-
-   ※LocoSDK Ver2.7.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+  
+   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
 
@@ -390,7 +145,7 @@ PodfileとBeacrewLocoディレクトリをコピーします
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
 
-## LocoSDK Ver2.8.1への移行方法
+## LocoSDK Ver2.7.1への移行方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 Podfileをコピーします
@@ -407,12 +162,12 @@ Podfileをコピーします
 
    ※該当バージョンが見つからない場合は下記コマンドを実行し、リポジトリを更新して下さい。  
     `$ pod repo update`
-  
-   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+
+   ※LocoSDK Ver2.7.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
 
-## LocoSDK Ver2.8.1へ手動でアップデートを行う方法
+## LocoSDK Ver2.7.1へ手動でアップデートを行う方法
 
 1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
 PodfileとBeacrewLocoディレクトリをコピーします
@@ -429,7 +184,76 @@ PodfileとBeacrewLocoディレクトリをコピーします
 4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
 
     `$ pod update`
-  
-   ※LocoSDK Ver2.8.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
+
+   ※LocoSDK Ver2.7.1では使用するRealmのバージョンをプライバシーマニフェストに対応する為  
      Podfileでの指定をv10.46.0以降を使用するように変更しています。  
      お客様のプロジェクトでRealmを使用している場合はご注意下さい。  
+
+## LocoSDK Ver2.7.0への移行方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+   ※該当バージョンが見つからない場合は下記コマンドを実行し、リポジトリを更新して下さい。  
+    `$ pod repo update`
+
+## LocoSDK Ver2.7.0へ手動でアップデートを行う方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+PodfileとBeacrewLocoディレクトリをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）  
+また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
+  pod 'BeacrewLoco', :path => 'BeacrewLoco'
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+## LocoSDK Ver2.6.2への移行方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+Podfileをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）
+
+3. ターミナルを開き.xcodeprojとPodfileが存在する階層へ移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
+
+## LocoSDK Ver2.6.2へ手動でアップデートを行う方法
+
+1. ご利用になるプロジェクトの.xcodeprojファイルと同階層へ配布している  
+PodfileとBeacrewLocoディレクトリをコピーします
+
+2. Podfileをエディタ等で開き、targetで指定されているターゲット名を  
+プロジェクトで使用するターゲット名へ変更します  
+（初期状態では'TargetProject'となっています）  
+また、BeacrewLoco の pod 設定行を以下の様に書き換えます  
+  pod 'BeacrewLoco', :path => 'BeacrewLoco'
+
+3. ターミナルを開き.xcodeprojとPodfile、BeacrewLocoディレクトリが存在する階層へ  
+移動します。
+
+4. 下記コマンドを実行し、CocoaPodsによるアップデートを行います。  
+
+    `$ pod update`
