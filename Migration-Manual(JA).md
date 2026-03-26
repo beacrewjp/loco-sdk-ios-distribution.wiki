@@ -36,11 +36,11 @@ cocoapodsを利用してv2.8.1以前のSDKをインポートしている場合�
 
 6. 検索結果にloco-sdk-ios-distributionが表示されたら、それを選択します。
     
-7. Dependency Rule は、そのまま、「Branch」、「master」を指定していただげれば、最新の物をインポートする事が出来ます。  
+7. Dependency Rule は、「Up to Next Major Version」、「2.8.2」を指定していただく事を推奨いたします。  
 
 8. 右下の [Add Package] をクリックします。
 
-9. ライブラリ内のどのパッケージをどのターゲット（アプリ本体など）に追加するか確認する画面が出るので、選択して下さい。  
+9. ライブラリ内のどのパッケージをどのターゲット（アプリ本体など）に追加するかを確認する画面が出るので、選択して下さい。  
 
 10. 再度 [Add Package] をクリックすると、プロジェクトの「Package Dependencies」セクションにBeacrewLocoライブラリと依存ライブラリであるRealmとRealmDatabaseが追加されます。  
 
