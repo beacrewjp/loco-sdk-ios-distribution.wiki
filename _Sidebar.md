@@ -1,7 +1,7 @@
 ###### Lastest Version(2.8.2)
 ###### [Installation(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.8.2-Installation(JA))
 ###### [API Reference(JA)](https://beacrewjp.github.io/loco-sdk-ios-distribution/v2_8_1/doc/appledoc/html/)
-###### [Error Reference(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.8.0-ErrorCode(JA))
+###### [Error Code Reference(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Ver.2.8.0-ErrorCode(JA))
 ###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/)
 ###### [FAQ(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/FAQ(JA))
 ###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-ios-distribution/wiki/Migration-Manual(JA))
